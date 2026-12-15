@@ -1,27 +1,27 @@
-
 lb1: laserflux, wavelength=532.0*nm,
-m2=1.2,
-pulseDuration=71.0*ps,
-pulseEnergy={{ LASER_ENERGY }}*mJ,
-w0=2.3*um;
+	m2=1.2,
+	pulseDuration=30.0*ps,
+	pulseEnergy=3*mJ,
+	w0=2000*um,
+	laserPolarization1=0,
+	laserPolarization2=0,
+	laserPolarization3=1.0;
 
-laser1: laserwire, l=0.01*m, wireLength=0.1*m, laserOffsetTheta=-pi/2, laserOffsetPhi=0,laserOffsetY=0.0*m, laserOffsetZ=0*m, laserOffsetX=0, laserBeam="lb1";
+l1: laserwire, l=2.5*m, wireLength=9*mm,laserOffsetTheta=0,
+	laserOffsetPhi=0, laserOffsetX=0*m,laserOffsetY=0*m,laserOffsetZ=0*m,
+	laserBeam="lb1";
 
-lat : line=(laser1);
+dipole: rbend, l=20*m, angle=0.00226709, apertureType="elliptical", aper1=200*mm, aper2=35*mm;
+
+sep: drift, l=80*m, apertureType="rectangular", aper1=300*mm, aper2=35*mm;
+
+lat : line=(l1, dipole, sep);
 use, lat;
 
-beam, particle="e-",
-      energy={{ BEAM_ENERGY }}*GeV,
-      X0=0.0*m,
-      Xp0=0.0,
-      Y0=0.0*m,
-      Yp0=0.0, 
-      distrType="gauss",
-      sigmaX=119*um,
-      sigmaY=1.07*um,
-      sigmaE=0,
-      sigmaT=0;
-option, 
-physicsList="laser_cumulative_compton_scattering";
+sample, all;
 
-sample, range=laser1;
+option, physicsList="laser_cumulative_compton_scattering";
+
+beam, particle = "e-",
+      energy = 45.6*GeV,
+      distrType = "reference";
