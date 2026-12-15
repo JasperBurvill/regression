@@ -5,6 +5,15 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 
 class AnalysisClass(pybdsim.RootEventAnalysis.RootEventAnalyser) :
+    # Fixed histogram limits (x, y in m; energy in GeV) so binning is identical between runs.
+    # Particles outside these limits are not included in the histograms.
+    limits = {"ele_x": (-0.30, 0),
+              "ele_y": (-1.0e-3, 1.0e-3),
+              "ele_e": (0, 46.0),
+              "pho_x": (0.165, 0.195),
+              "pho_y": (-0.01, 0.01),
+              "pho_e": (0.0, 46.0)}
+
     def __init__(self) :
         super().__init__()
 
@@ -43,12 +52,12 @@ class AnalysisClass(pybdsim.RootEventAnalysis.RootEventAnalyser) :
         self.phoW = numpy.array(self.phoW)
         self.phoE = numpy.array(self.phoE)
 
-        ele_xbins = numpy.linspace(self.eleX.min(),self.eleX.max(), 100)
-        ele_ybins = numpy.linspace(self.eleY.min(),self.eleY.max(), 100)
-        ele_ebins = numpy.linspace(self.eleE.min(),self.eleE.max(), 100)
-        pho_xbins = numpy.linspace(self.phoX.min(),self.phoX.max(), 100)
-        pho_ybins = numpy.linspace(self.phoY.min(),self.phoY.max(), 100)
-        pho_ebins = numpy.linspace(self.phoE.min(),self.phoE.max(), 100)
+        ele_xbins = numpy.linspace(*self.limits["ele_x"], 100)
+        ele_ybins = numpy.linspace(*self.limits["ele_y"], 100)
+        ele_ebins = numpy.linspace(*self.limits["ele_e"], 100)
+        pho_xbins = numpy.linspace(*self.limits["pho_x"], 100)
+        pho_ybins = numpy.linspace(*self.limits["pho_y"], 100)
+        pho_ebins = numpy.linspace(*self.limits["pho_e"], 100)
 
         ele_xcounts, ele_xedges = numpy.histogram(self.eleX, bins=ele_xbins, weights=self.eleW)
         ele_ycounts, ele_yedges = numpy.histogram(self.eleY, bins=ele_ybins, weights=self.eleW)
@@ -101,3 +110,4 @@ def analysis(file_name  = None) :
     ac = AnalysisClass()
     a.analysis(ac)
     return ac
+
