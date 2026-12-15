@@ -7,7 +7,7 @@ lb1: laserflux, wavelength=532.0*nm,
 	laserPolarization2=1.0,
 	laserPolarization3=1.0;
 
-l1: laserwire, l=2.5*m, wireLength=9*mm, laserBeam="lb1";
+l1: laserwire, l=2.5*m, wireLength=9*mm, laserBeam="lb1", laserOffsetTheta=0.785;
 
 dipole: rbend, l=20*m, angle=0.002, apertureType="elliptical", aper1=200*mm, aper2=35*mm;
 
